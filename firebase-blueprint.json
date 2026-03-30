@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and verification status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phoneNumber": { "type": "string" },
+        "role": { "type": "string", "enum": ["tenant", "promoter", "admin"] },
+        "isVerified": { "type": "boolean" },
+        "identityDocumentUrl": { "type": "string", "format": "uri" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "am", "om", "ti"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "isVerified"]
+    },
+    "Listing": {
+      "title": "Property Listing",
+      "description": "A rental property listing posted by a promoter.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "promoterId": { "type": "string" },
+        "title": { "type": "object" },
+        "description": { "type": "object" },
+        "price": { "type": "number" },
+        "deposit": { "type": "number" },
+        "commission": { "type": "number" },
+        "currency": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "region": { "type": "string" },
+            "subCity": { "type": "string" },
+            "woreda": { "type": "string" },
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "addressDetails": { "type": "string" }
+          }
+        },
+        "propertyType": { "type": "string" },
+        "amenities": { "type": "array", "items": { "type": "string" } },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["draft", "pending_payment", "active", "rented", "hidden"] },
+        "paymentId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["promoterId", "title", "price", "location", "status"]
+    },
+    "Payment": {
+      "title": "Listing Payment",
+      "description": "Payment record for a property listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "listingId": { "type": "string" },
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["Telebirr", "CBE_Birr"] },
+        "transactionReference": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "verifiedByAdmin": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "userId", "amount", "method", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "/listings/{listingId}": {
+      "schema": "Listing",
+      "description": "Property listings."
+    },
+    "/payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payment records."
+    }
+  }
+}

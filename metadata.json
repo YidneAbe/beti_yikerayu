@@ -1,0 +1,7 @@
+{
+  "name": "Betoch - Verified Rental Marketplace",
+  "description": "A multi-lingual, verified rental and housing marketplace for Ethiopia with structured location selection and secure payments.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
